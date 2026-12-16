@@ -73,12 +73,13 @@ RRBRR
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:29:00.472Z  
+**Submitted:** 2026-12-16T15:27:57.266Z  
 
 ```c_cpp
 
-
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 void solve()
@@ -86,42 +87,48 @@ void solve()
     int n;
     cin >> n;
 
-    vector<int> blue, red;
-
-    vector<int> a(n);
-
+    vector<long long> a(n);
     for(int i = 0; i < n; i++)
+    {
         cin >> a[i];
+    }
 
     string s;
     cin >> s;
 
+    vector<pair<long long, char>> v;
+
     for(int i = 0; i < n; i++)
     {
-        if(s[i] == 'B')
-            blue.push_back(a[i]);
-        else
-            red.push_back(a[i]);
+        v.push_back({a[i], s[i]});
     }
 
-    sort(blue.begin(), blue.end());
-    sort(red.begin(), red.end(), greater<int>());
-
-    for(int i = 0; i < blue.size(); i++)
+    sort(v.begin(), v.end(), [](auto x, auto y)
     {
-        if(blue[i] < i + 1)
+        if(x.first == y.first)
+            return x.second == 'B';
+        return x.first < y.first;
+    });
+
+    for(int i = 0; i < n; i++)
+    {
+        long long target = i + 1;
+
+        if(v[i].second == 'B')
         {
-            cout << "NO\n";
-            return;
+            if(v[i].first < target)
+            {
+                cout << "NO\n";
+                return;
+            }
         }
-    }
-
-    for(int i = 0; i < red.size(); i++)
-    {
-        if(red[i] > n - i)
+        else
         {
-            cout << "NO\n";
-            return;
+            if(v[i].first > target)
+            {
+                cout << "NO\n";
+                return;
+            }
         }
     }
 
@@ -137,7 +144,9 @@ int main()
     cin >> t;
 
     while(t--)
+    {
         solve();
+    }
 
     return 0;
 }
