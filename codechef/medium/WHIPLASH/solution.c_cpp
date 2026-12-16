@@ -1,0 +1,50 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+void solve() {
+    int n;
+    long long s;
+    cin >> n >> s;
+
+    vector<long long> d(n), a(n);
+    for (int i = 0; i < n; ++i) cin >> d[i];
+    for (int i = 0; i < n; ++i) cin >> a[i];
+
+    long long fast_used = 0;
+    bool possible = true;
+
+    for (int i = 0; i < n; ++i) {
+        if (a[i] > 3 * d[i]) {
+            possible = false;
+            break;
+        }
+        long long current_tokens = d[i] + 2 * fast_used;
+        if (a[i] > current_tokens) {
+            long long need = a[i] - current_tokens;
+            long long add_fast = (need + 1) / 2;
+            fast_used += add_fast;
+        }
+    }
+
+    if (!possible || fast_used > s) {
+        cout << -1 << '\n';
+    } else {
+        cout << s + 4 * fast_used << '\n';
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
