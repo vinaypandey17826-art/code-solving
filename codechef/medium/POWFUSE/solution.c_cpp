@@ -1,0 +1,88 @@
+#include <iostream>
+#include <vector>
+#include <map>
+#include <utility>
+
+using namespace std;
+
+void solve() {
+    int n;
+    cin >> n;
+    map<long long, int> cnt;
+    long long total_sum = 0;
+
+    for (int i = 0; i < n; ++i) {
+        long long x;
+        cin >> x;
+        cnt[x]++;
+        total_sum += x;
+    }
+
+    vector<pair<long long, long long>> ops;
+    ops.reserve(n - 1);
+
+    for (int step = 0; step < n - 1; ++step) {
+        bool merged = false;
+
+        // Iterate over current distinct values in sorted order
+        for (auto it = cnt.begin(); it != cnt.end() && !merged; ++it) {
+            long long x = it->first;
+
+            // Check candidate powers of two p = 2^b > x
+            for (int b = 1; b <= 31; ++b) {
+                long long p = 1LL << b;
+                if (p <= x) continue;
+                long long y = p - x;
+                if (y < x) continue; // avoid duplicate pairs
+
+                auto it_y = cnt.find(y);
+                if (it_y == cnt.end()) continue;
+
+                if (x == y) {
+                    if (it->second >= 2) {
+                        it->second -= 2;
+                        if (it->second == 0) cnt.erase(it);
+                        cnt[p]++;
+                        ops.push_back({x, y});
+                        merged = true;
+                        break;
+                    }
+                } else {
+                    if (it->second >= 1 && it_y->second >= 1) {
+                        it->second--;
+                        it_y->second--;
+                        if (it_y->second == 0) cnt.erase(it_y);
+                        if (cnt.count(x) && cnt[x] == 0) cnt.erase(x);
+                        cnt[p]++;
+                        ops.push_back({x, y});
+                        merged = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!merged) {
+            cout << "NO\n";
+            return;
+        }
+    }
+
+    cout << "YES\n";
+    for (const auto& op : ops) {
+        cout << op.first << ' ' << op.second << '\n';
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
