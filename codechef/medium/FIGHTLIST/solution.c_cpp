@@ -1,0 +1,68 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+void solve() {
+    int n;
+    cin >> n;
+    vector<int> p(n + 1), b(n + 1);
+    int posN = 1;
+    for (int i = 1; i <= n; ++i) {
+        cin >> p[i];
+        if (p[i] == n) posN = i;
+    }
+    for (int i = 1; i <= n; ++i) {
+        cin >> b[i];
+    }
+
+    // Track whether each wishlist fighter i (b[i] == 1) MUST be personally defeated by champion N
+    // A fighter i with p[i] < n can be eliminated by some fighter j with p[j] > p[i]
+    // if j can reach i before being eliminated.
+    // On the left of posN: elements must be cleared toward posN; an element at i < posN
+    // has a greater element to its right up to posN if max_{k in [i+1, posN]} p[k] > p[i].
+    // Similarly on the right of posN: max_{k in [posN, i-1]} p[k] > p[i].
+    int must_fight = 0;
+
+    // Left of posN: scan right-to-left from posN - 1 down to 1
+    int cur_max_left = 0;
+    for (int i = posN - 1; i >= 1; --i) {
+        if (b[i] == 1) {
+            // If there is no stronger fighter between i and posN, champion must fight i
+            if (cur_max_left < p[i]) {
+                must_fight++;
+            }
+        }
+        cur_max_left = max(cur_max_left, p[i]);
+    }
+
+    // Right of posN: scan left-to-right from posN + 1 up to n
+    int cur_max_right = 0;
+    for (int i = posN + 1; i <= n; ++i) {
+        if (b[i] == 1) {
+            if (cur_max_right < p[i]) {
+                must_fight++;
+            }
+        }
+        cur_max_right = max(cur_max_right, p[i]);
+    }
+
+    // Champion must take part in at least `must_fight` fights, and at most (n - 1) fights.
+    // Whenever a stronger intermediate fighter clears a weaker wishlist fighter,
+    // the champion still fights that stronger intermediate survivor if it reaches the champion.
+    cout << min(n - 1, max(must_fight, (posN > 1 && *max_element(p.begin() + 1, p.begin() + posN) > 0 && b[1] ? 1 : 0))) << '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
