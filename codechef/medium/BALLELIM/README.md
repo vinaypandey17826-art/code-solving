@@ -73,71 +73,75 @@ RRBRR
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:27:19.258Z  
+**Submitted:** 2026-12-16T15:29:00.472Z  
 
 ```c_cpp
-#include <iostream>
-#include <vector>
-#include <string>
-#include <algorithm>
 
+
+#include <bits/stdc++.h>
 using namespace std;
 
-void solve() {
+void solve()
+{
     int n;
     cin >> n;
-    vector<long long> a(n);
-    for (int i = 0; i < n; ++i) {
+
+    vector<int> blue, red;
+
+    vector<int> a(n);
+
+    for(int i = 0; i < n; i++)
         cin >> a[i];
-    }
+
     string s;
     cin >> s;
 
-    vector<long long> reds, blues;
-    for (int i = 0; i < n; ++i) {
-        if (s[i] == 'R') {
-            reds.push_back(a[i]);
-        } else {
-            blues.push_back(a[i]);
+    for(int i = 0; i < n; i++)
+    {
+        if(s[i] == 'B')
+            blue.push_back(a[i]);
+        else
+            red.push_back(a[i]);
+    }
+
+    sort(blue.begin(), blue.end());
+    sort(red.begin(), red.end(), greater<int>());
+
+    for(int i = 0; i < blue.size(); i++)
+    {
+        if(blue[i] < i + 1)
+        {
+            cout << "NO\n";
+            return;
         }
     }
 
-    sort(reds.begin(), reds.end());
-    sort(blues.begin(), blues.end());
-
-    long long ans = 0;
-    int r_cnt = static_cast<int>(reds.size());
-    int b_cnt = static_cast<int>(blues.size());
-
-    if (r_cnt > b_cnt) {
-        long long sum_r = 0;
-        for (int i = b_cnt; i < r_cnt; ++i) {
-            sum_r += reds[i];
+    for(int i = 0; i < red.size(); i++)
+    {
+        if(red[i] > n - i)
+        {
+            cout << "NO\n";
+            return;
         }
-        ans = max(ans, sum_r);
-    } else if (b_cnt > r_cnt) {
-        long long sum_b = 0;
-        for (int i = r_cnt; i < b_cnt; ++i) {
-            sum_b += blues[i];
-        }
-        ans = max(ans, sum_b);
     }
 
-    cout << ans << '\n';
+    cout << "YES\n";
 }
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int t;
-    if (cin >> t) {
-        while (t--) {
-            solve();
-        }
-    }
+    cin >> t;
+
+    while(t--)
+        solve();
+
     return 0;
 }
+
 ```
 
 ---
