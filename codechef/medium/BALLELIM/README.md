@@ -73,7 +73,7 @@ RRBRR
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:29:35.276Z  
+**Submitted:** 2026-12-16T15:28:01.557Z  
 
 ```c_cpp
 
