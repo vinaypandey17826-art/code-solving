@@ -77,9 +77,9 @@ The sum of the extremum ratios of all 3 subarrays is `1 + 7 / 3 + 1 ≈ 4.33333`
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 77.78%)  
+**Runtime:** 0 ms (beats 100.00%)  
 **Memory:** 31.9 MB (beats 44.44%)  
-**Submitted:** 2026-12-19T14:58:41.565Z  
+**Submitted:** 2026-12-19T14:58:54.595Z  
 
 ```cpp
 class Solution
