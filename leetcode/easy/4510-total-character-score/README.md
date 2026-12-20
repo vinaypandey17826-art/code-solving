@@ -72,9 +72,9 @@ Therefore, the total score is `2 + 1 + 1 = 4`.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 6 ms (beats 28.57%)  
-**Memory:** 32.6 MB (beats 14.29%)  
-**Submitted:** 2026-12-20T02:59:18.862Z  
+**Runtime:** 11 ms (beats 14.29%)  
+**Memory:** 32.7 MB (beats 14.29%)  
+**Submitted:** 2026-12-20T02:59:33.128Z  
 
 ```cpp
 #include<string>
